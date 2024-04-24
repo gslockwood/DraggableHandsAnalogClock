@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34408.163
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DraggableHandsAnalogClock", "DraggableHandsAnalogClock\DraggableHandsAnalogClock.csproj", "{6FE72A43-CFAE-4B7A-84E2-01D4A3B2965C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClockDemoApp", "ClockDemoApp\ClockDemoApp.csproj", "{F3E49042-025B-45B0-929C-3C2E813D8E6C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GFSBasicForm", "GFSBasicForm\GFSBasicForm.csproj", "{38B58C03-4977-499E-955C-BACCCD05CABC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6FE72A43-CFAE-4B7A-84E2-01D4A3B2965C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FE72A43-CFAE-4B7A-84E2-01D4A3B2965C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FE72A43-CFAE-4B7A-84E2-01D4A3B2965C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FE72A43-CFAE-4B7A-84E2-01D4A3B2965C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F3E49042-025B-45B0-929C-3C2E813D8E6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3E49042-025B-45B0-929C-3C2E813D8E6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3E49042-025B-45B0-929C-3C2E813D8E6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3E49042-025B-45B0-929C-3C2E813D8E6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38B58C03-4977-499E-955C-BACCCD05CABC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38B58C03-4977-499E-955C-BACCCD05CABC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38B58C03-4977-499E-955C-BACCCD05CABC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38B58C03-4977-499E-955C-BACCCD05CABC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A815A132-015C-4079-83A3-57235A88F0AD}
+	EndGlobalSection
+EndGlobal
