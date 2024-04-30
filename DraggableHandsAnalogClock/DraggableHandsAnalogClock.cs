@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -244,9 +243,6 @@ namespace DraggableHandsAnalogClock
                 return ( ( cnt & 1 ) == 1 );
             }
         }
-
-
-
         private void AnalogClock_Paint( object sender, System.Windows.Forms.PaintEventArgs e )
         {
             if( moving ) return;
@@ -393,6 +389,15 @@ namespace DraggableHandsAnalogClock
             //
         }
 
+        internal void Reset( DateTime time )
+        {
+            this.Time = time;
+            firstTime = true;
+        }
+
+
+        bool firstTime = true;
+
         private void CalulateNew( Point point )
         {
             int mousePointX = point.X; int mousePointY = point.Y;
@@ -418,16 +423,52 @@ namespace DraggableHandsAnalogClock
                     time = 6 + posRads * 3.8197 / 2;
                 }
 
-                Debug.WriteLine( "AnalogClock_MouseUp: time=" + time );
 
                 int hour = (int)time;
                 int min = (int)( ( time - (double)hour ) * 60 );
 
+                if( firstTime )
+                {
+                    firstTime = false;
+                    hour = dateTime.Hour;
+                }
+                else
+                {
+                    if( hour == 11 && dateTime.Hour == 0 )
+                        hour = 23;
+
+                    else if( hour == 1 && dateTime.Hour == 12 )
+                        hour = 13;
+
+                    else if( hour == 0 && dateTime.Hour == 23 )
+                        hour = 0;
+
+                    else if( hour == 0 && dateTime.Hour >= 11 )
+                        hour += 12;
+
+                    else if( hour > 0 )
+                    {
+                        if( dateTime.Hour < 12 )
+                            hour += 0;
+
+                        else
+                            if( dateTime.Hour == 12 )
+                            hour = 11;
+                        else
+                            hour += 12;
+                    }
+
+                }
+
+                dateTime = dateTime.AddHours( -1 * dateTime.Hour ).AddHours( hour );
+                dateTime = dateTime.AddMinutes( -1 * dateTime.Minute ).AddMinutes( min );
+
+                /*
                 dateTime = dateTime.AddHours( -1 * dateTime.Hour );
                 dateTime = dateTime.AddHours( hour );
                 dateTime = dateTime.AddMinutes( -1 * dateTime.Minute );
                 dateTime = dateTime.AddMinutes( min );
-
+                */
             }
             else if( isHitMinute )
             {
@@ -548,5 +589,6 @@ namespace DraggableHandsAnalogClock
             }
 
         }
+
     }
 }
