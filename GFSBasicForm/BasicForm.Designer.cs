@@ -73,7 +73,7 @@
             this.buttonClose.Name = "buttonClose";
             this.buttonClose.Size = new System.Drawing.Size( 64, 20 );
             this.buttonClose.TabIndex = 0;
-            this.buttonClose.Text = "Close";
+            this.buttonClose.Text = "Save";
             this.buttonClose.UseVisualStyleBackColor = true;
             this.buttonClose.Click += buttonClose_Click;
             // 

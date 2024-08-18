@@ -10,7 +10,7 @@ namespace DraggableHandsAnalogClock
     /// </summary>
     public class AnalogClock : System.Windows.Forms.UserControl
     {
-        public delegate void TimeChangedEventHandler( DateTime dateTime );
+        public delegate void TimeChangedEventHandler(DateTime dateTime);
         public event TimeChangedEventHandler TimeChanged;
 
         const float PI = 3.141592654F;
@@ -28,10 +28,12 @@ namespace DraggableHandsAnalogClock
                 dateTime = time;
 
                 //repaint
-                SpecialPaint( time );
-                labelDigitalReadout.Text = time.ToString( "HH:mm" );
+                SpecialPaint(time);
 
-                TimeChanged?.Invoke( time );
+                //labelDigitalReadout.Text = time.ToString("HH:mm");
+                labelDigitalReadout.Text = dateTime.ToShortTimeString();
+
+                TimeChanged?.Invoke(time);
 
             }
         }
@@ -92,7 +94,7 @@ namespace DraggableHandsAnalogClock
         /// <summary> 
         /// Clean up any resources being used.
         /// </summary>
-        protected override void Dispose( bool disposing )
+        protected override void Dispose(bool disposing)
         {
             if( disposing )
             {
@@ -101,7 +103,7 @@ namespace DraggableHandsAnalogClock
                     components.Dispose();
                 }
             }
-            base.Dispose( disposing );
+            base.Dispose(disposing);
         }
 
         #region Component Designer generated code
@@ -112,7 +114,7 @@ namespace DraggableHandsAnalogClock
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.timer1 = new System.Windows.Forms.Timer( this.components );
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.labelDigitalReadout = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
@@ -120,37 +122,37 @@ namespace DraggableHandsAnalogClock
             // 
             this.timer1.Enabled = true;
             this.timer1.Interval = 1000;
-            this.timer1.Tick += new System.EventHandler( this.timer1_Tick );
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // labelDigitalReadout
             // 
             this.labelDigitalReadout.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.labelDigitalReadout.Font = new System.Drawing.Font( "Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ( (byte)( 0 ) ) );
-            this.labelDigitalReadout.Location = new System.Drawing.Point( 0, 124 );
+            this.labelDigitalReadout.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ( (byte)( 0 ) ));
+            this.labelDigitalReadout.Location = new System.Drawing.Point(0, 124);
             this.labelDigitalReadout.Name = "labelDigitalReadout";
-            this.labelDigitalReadout.Size = new System.Drawing.Size( 150, 26 );
+            this.labelDigitalReadout.Size = new System.Drawing.Size(150, 26);
             this.labelDigitalReadout.TabIndex = 3;
             this.labelDigitalReadout.Text = "00:00";
             this.labelDigitalReadout.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // AnalogClock
             // 
-            this.Controls.Add( this.labelDigitalReadout );
+            this.Controls.Add(this.labelDigitalReadout);
             this.Name = "AnalogClock";
-            this.Load += new System.EventHandler( this.AnalogClock_Load );
-            this.Paint += new System.Windows.Forms.PaintEventHandler( this.AnalogClock_Paint );
-            this.KeyPress += new System.Windows.Forms.KeyPressEventHandler( this.AnalogClock_KeyPress );
-            this.KeyUp += new System.Windows.Forms.KeyEventHandler( this.AnalogClock_KeyUp );
-            this.MouseDown += new System.Windows.Forms.MouseEventHandler( this.AnalogClock_MouseDown );
-            this.MouseMove += new System.Windows.Forms.MouseEventHandler( this.AnalogClock_MouseMove );
-            this.MouseUp += new System.Windows.Forms.MouseEventHandler( this.AnalogClock_MouseUp );
-            this.Resize += new System.EventHandler( this.AnalogClock_Resize );
-            this.ResumeLayout( false );
+            this.Load += new System.EventHandler(this.AnalogClock_Load);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.AnalogClock_Paint);
+            this.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.AnalogClock_KeyPress);
+            this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.AnalogClock_KeyUp);
+            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.AnalogClock_MouseDown);
+            this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.AnalogClock_MouseMove);
+            this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.AnalogClock_MouseUp);
+            this.Resize += new System.EventHandler(this.AnalogClock_Resize);
+            this.ResumeLayout(false);
 
         }
         #endregion
 
-        private void AnalogClock_Load( object sender, System.EventArgs e )
+        private void AnalogClock_Load(object sender, System.EventArgs e)
         {
             //labelDigitalReadout.Visible = ShowDigitalReadout;
 
@@ -160,14 +162,14 @@ namespace DraggableHandsAnalogClock
                 timer1.Enabled = true;
 
             //dateTime = DateTime.Now;
-            this.AnalogClock_Resize( sender, e );
+            this.AnalogClock_Resize(sender, e);
         }
 
-        private void timer1_Tick( object sender, System.EventArgs e )
+        private void timer1_Tick(object sender, System.EventArgs e)
         {
             //this.dateTime = DateTime.Now;
 
-            this.dateTime = dateTime.AddSeconds( 1 );
+            this.dateTime = dateTime.AddSeconds(1);
             this.Refresh();
         }
 
@@ -186,28 +188,28 @@ namespace DraggableHandsAnalogClock
             timer1.Enabled = false;
         }
 
-        private void DrawLine( float fThickness, float fLength, Color color, float fRadians, Graphics graphics )
+        private void DrawLine(float fThickness, float fLength, Color color, float fRadians, Graphics graphics)
         {
-            graphics.DrawLine( new Pen( color, fThickness ),
-                fCenterX - (float)( fLength / 9 * System.Math.Sin( fRadians ) ),
-                fCenterY + (float)( fLength / 9 * System.Math.Cos( fRadians ) ),
-                fCenterX + (float)( fLength * System.Math.Sin( fRadians ) ),
-                fCenterY - (float)( fLength * System.Math.Cos( fRadians ) ) );
+            graphics.DrawLine(new Pen(color, fThickness),
+                fCenterX - (float)( fLength / 9 * System.Math.Sin(fRadians) ),
+                fCenterY + (float)( fLength / 9 * System.Math.Cos(fRadians) ),
+                fCenterX + (float)( fLength * System.Math.Sin(fRadians) ),
+                fCenterY - (float)( fLength * System.Math.Cos(fRadians) ));
         }
 
-        private PointF[] DrawPolygon( float fThickness, float fLength, Color color, float fRadians, Graphics graphics )
+        private PointF[] DrawPolygon(float fThickness, float fLength, Color color, float fRadians, Graphics graphics)
         {
-            PointF A = new PointF( (float)( fCenterX + fThickness * 2 * System.Math.Sin( fRadians + PI / 2 ) ),
-                (float)( fCenterY - fThickness * 3 * System.Math.Cos( fRadians + PI / 2 ) ) );
-            PointF B = new PointF( (float)( fCenterX + fThickness * 2 * System.Math.Sin( fRadians - PI / 2 ) ),
-                (float)( fCenterY - fThickness * 3 * System.Math.Cos( fRadians - PI / 2 ) ) );
-            PointF C = new PointF( (float)( fCenterX + fLength * System.Math.Sin( fRadians ) ),
-                (float)( fCenterY - fLength * System.Math.Cos( fRadians ) ) );
-            PointF D = new PointF( (float)( fCenterX - fThickness * 4 * System.Math.Sin( fRadians ) ),//4
-                (float)( fCenterY + fThickness * 4 * System.Math.Cos( fRadians ) ) );
+            PointF A = new PointF((float)( fCenterX + fThickness * 2 * System.Math.Sin(fRadians + PI / 2) ),
+                (float)( fCenterY - fThickness * 3 * System.Math.Cos(fRadians + PI / 2) ));
+            PointF B = new PointF((float)( fCenterX + fThickness * 2 * System.Math.Sin(fRadians - PI / 2) ),
+                (float)( fCenterY - fThickness * 3 * System.Math.Cos(fRadians - PI / 2) ));
+            PointF C = new PointF((float)( fCenterX + fLength * System.Math.Sin(fRadians) ),
+                (float)( fCenterY - fLength * System.Math.Cos(fRadians) ));
+            PointF D = new PointF((float)( fCenterX - fThickness * 4 * System.Math.Sin(fRadians) ),//4
+                (float)( fCenterY + fThickness * 4 * System.Math.Cos(fRadians) ));
             PointF[] points = { A, D, B, C };
 
-            graphics.FillPolygon( new SolidBrush( color ), points );
+            graphics.FillPolygon(new SolidBrush(color), points);
 
             return points;
         }
@@ -215,11 +217,11 @@ namespace DraggableHandsAnalogClock
         public class PolygonF
         {
             private PointF[] points;
-            public PolygonF( PointF[] pts )
+            public PolygonF(PointF[] pts)
             {
                 this.points = pts;
             }
-            public bool Contains( PointF pt )
+            public bool Contains(PointF pt)
             {
                 int l = points.Length;
                 int i2 = l - 1;
@@ -243,52 +245,53 @@ namespace DraggableHandsAnalogClock
                 return ( ( cnt & 1 ) == 1 );
             }
         }
-        private void AnalogClock_Paint( object sender, System.Windows.Forms.PaintEventArgs e )
+        private void AnalogClock_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
         {
             if( moving ) return;
 
 
-            labelDigitalReadout.Text = dateTime.ToString( "HH:mm" );
+            //labelDigitalReadout.Text = dateTime.ToString("HH:mm");
+            labelDigitalReadout.Text = dateTime.ToShortTimeString();
 
             e.Graphics.SmoothingMode = SmoothingMode.HighQuality;
 
             float fRadHr = ( dateTime.Hour % 12 + dateTime.Minute / 60F ) * 30 * PI / 180;
             float fRadMin = ( dateTime.Minute ) * 6 * PI / 180;
             float fRadSec = ( dateTime.Second ) * 6 * PI / 180;
-            PointF[] currentHourPoints = DrawPolygon( this.fHourThickness, this.fHourLength, hrColor, fRadHr, e.Graphics );
-            PointF[] currentMinutePoints = DrawPolygon( this.fMinThickness, this.fMinLength, minColor, fRadMin, e.Graphics );
+            PointF[] currentHourPoints = DrawPolygon(this.fHourThickness, this.fHourLength, hrColor, fRadHr, e.Graphics);
+            PointF[] currentMinutePoints = DrawPolygon(this.fMinThickness, this.fMinLength, minColor, fRadMin, e.Graphics);
 
             if( UseSecondHand )
-                DrawLine( this.fSecThickness, this.fSecLength, secColor, fRadSec, e.Graphics );
+                DrawLine(this.fSecThickness, this.fSecLength, secColor, fRadSec, e.Graphics);
 
-            currentHourPolygonF = new PolygonF( currentHourPoints );
-            currentMinutePolygonF = new PolygonF( currentMinutePoints );
+            currentHourPolygonF = new PolygonF(currentHourPoints);
+            currentMinutePolygonF = new PolygonF(currentMinutePoints);
 
             for( int i = 0; i < 60; i++ )
             {
                 if( this.bDraw5MinuteTicks == true && i % 5 == 0 ) // Draw 5 minute ticks
                 {
-                    e.Graphics.DrawLine( new Pen( ticksColor, fTicksThickness ),
-                        fCenterX + (float)( this.fRadius / 1.50F * System.Math.Sin( i * 6 * PI / 180 ) ),
-                        fCenterY - (float)( this.fRadius / 1.50F * System.Math.Cos( i * 6 * PI / 180 ) ),
-                        fCenterX + (float)( this.fRadius / 1.65F * System.Math.Sin( i * 6 * PI / 180 ) ),
-                        fCenterY - (float)( this.fRadius / 1.65F * System.Math.Cos( i * 6 * PI / 180 ) ) );
+                    e.Graphics.DrawLine(new Pen(ticksColor, fTicksThickness),
+                        fCenterX + (float)( this.fRadius / 1.50F * System.Math.Sin(i * 6 * PI / 180) ),
+                        fCenterY - (float)( this.fRadius / 1.50F * System.Math.Cos(i * 6 * PI / 180) ),
+                        fCenterX + (float)( this.fRadius / 1.65F * System.Math.Sin(i * 6 * PI / 180) ),
+                        fCenterY - (float)( this.fRadius / 1.65F * System.Math.Cos(i * 6 * PI / 180) ));
                 }
                 else if( this.bDraw1MinuteTicks == true ) // draw 1 minute ticks
                 {
-                    e.Graphics.DrawLine( new Pen( ticksColor, fTicksThickness ),
-                        fCenterX + (float)( this.fRadius / 1.50F * System.Math.Sin( i * 6 * PI / 180 ) ),
-                        fCenterY - (float)( this.fRadius / 1.50F * System.Math.Cos( i * 6 * PI / 180 ) ),
-                        fCenterX + (float)( this.fRadius / 1.55F * System.Math.Sin( i * 6 * PI / 180 ) ),
-                        fCenterY - (float)( this.fRadius / 1.55F * System.Math.Cos( i * 6 * PI / 180 ) ) );
+                    e.Graphics.DrawLine(new Pen(ticksColor, fTicksThickness),
+                        fCenterX + (float)( this.fRadius / 1.50F * System.Math.Sin(i * 6 * PI / 180) ),
+                        fCenterY - (float)( this.fRadius / 1.50F * System.Math.Cos(i * 6 * PI / 180) ),
+                        fCenterX + (float)( this.fRadius / 1.55F * System.Math.Sin(i * 6 * PI / 180) ),
+                        fCenterY - (float)( this.fRadius / 1.55F * System.Math.Cos(i * 6 * PI / 180) ));
                 }
             }
 
             //draw circle at center
-            e.Graphics.FillEllipse( new SolidBrush( circleColor ), fCenterX - fCenterCircleRadius / 2, fCenterY - fCenterCircleRadius / 2, fCenterCircleRadius, fCenterCircleRadius );
+            e.Graphics.FillEllipse(new SolidBrush(circleColor), fCenterX - fCenterCircleRadius / 2, fCenterY - fCenterCircleRadius / 2, fCenterCircleRadius, fCenterCircleRadius);
         }
 
-        private void AnalogClock_Resize( object sender, System.EventArgs e )
+        private void AnalogClock_Resize(object sender, System.EventArgs e)
         {
             this.Width = this.Height;
             this.fRadius = this.Height / 2;
@@ -345,12 +348,12 @@ namespace DraggableHandsAnalogClock
         }
 
 
-        private void AnalogClock_MouseDown( object sender, System.Windows.Forms.MouseEventArgs e )
+        private void AnalogClock_MouseDown(object sender, System.Windows.Forms.MouseEventArgs e)
         {
             double deltaX = e.X - this.fCenterX;
             double deltaY = e.Y - this.fCenterX;
 
-            double ans = Math.Sqrt( deltaX * deltaX + deltaY * deltaY );
+            double ans = Math.Sqrt(deltaX * deltaX + deltaY * deltaY);
             if( ans > this.fHourLength ) return;
 
             if( UseTimer )
@@ -359,16 +362,16 @@ namespace DraggableHandsAnalogClock
             isHitHour = false;
             isHitMinute = false;
 
-            PointF temp = new PointF( e.X, e.Y );
-            isHitHour = currentHourPolygonF.Contains( temp );
-            isHitMinute = currentMinutePolygonF.Contains( temp );
+            PointF temp = new PointF(e.X, e.Y);
+            isHitHour = currentHourPolygonF.Contains(temp);
+            isHitMinute = currentMinutePolygonF.Contains(temp);
 
             moving = true;
 
         }
 
         bool moving = false;
-        private void AnalogClock_MouseUp( object sender, System.Windows.Forms.MouseEventArgs e )
+        private void AnalogClock_MouseUp(object sender, System.Windows.Forms.MouseEventArgs e)
         {
             moving = false;
             this.Refresh();
@@ -377,7 +380,7 @@ namespace DraggableHandsAnalogClock
 
         }
 
-        private void AnalogClock_MouseMove( object sender, System.Windows.Forms.MouseEventArgs e )
+        private void AnalogClock_MouseMove(object sender, System.Windows.Forms.MouseEventArgs e)
         {
             if( !moving ) return;
 
@@ -385,11 +388,11 @@ namespace DraggableHandsAnalogClock
             if( ( e.Y < 50 ) || ( e.Y > this.Height - 50 ) ) return;
             if( !isHitHour && !isHitMinute ) return;
 
-            CalulateNew( new Point( e.X, e.Y ) );
+            CalulateNew(new Point(e.X, e.Y));
             //
         }
 
-        internal void Reset( DateTime time )
+        internal void Reset(DateTime time)
         {
             this.Time = time;
             firstTime = true;
@@ -398,7 +401,7 @@ namespace DraggableHandsAnalogClock
 
         bool firstTime = true;
 
-        private void CalulateNew( Point point )
+        private void CalulateNew(Point point)
         {
             int mousePointX = point.X; int mousePointY = point.Y;
 
@@ -414,12 +417,12 @@ namespace DraggableHandsAnalogClock
 
                 double radiants = 0;
 
-                radiants = Math.Atan2( (double)xDiff, (double)yDiff );
+                radiants = Math.Atan2((double)xDiff, (double)yDiff);
 
                 double time = radiants * 3.8197 / 2;
                 if( xDiff < 0 )
                 {
-                    double posRads = PI - Math.Abs( radiants );
+                    double posRads = PI - Math.Abs(radiants);
                     time = 6 + posRads * 3.8197 / 2;
                 }
 
@@ -460,8 +463,8 @@ namespace DraggableHandsAnalogClock
 
                 }
 
-                dateTime = dateTime.AddHours( -1 * dateTime.Hour ).AddHours( hour );
-                dateTime = dateTime.AddMinutes( -1 * dateTime.Minute ).AddMinutes( min );
+                dateTime = dateTime.AddHours(-1 * dateTime.Hour).AddHours(hour);
+                dateTime = dateTime.AddMinutes(-1 * dateTime.Minute).AddMinutes(min);
 
                 /*
                 dateTime = dateTime.AddHours( -1 * dateTime.Hour );
@@ -482,63 +485,56 @@ namespace DraggableHandsAnalogClock
 
                 double radiants = 0;
 
-                radiants = Math.Atan2( (double)xDiff, (double)yDiff );
+                radiants = Math.Atan2((double)xDiff, (double)yDiff);
 
                 double minutes = radiants * 9.46897962;
                 if( xDiff < 0 )
                 {
-                    double posRads = PI - Math.Abs( radiants );
+                    double posRads = PI - Math.Abs(radiants);
                     minutes = 30 + posRads * 9.46897962;
                 }
 
-                dateTime = dateTime.AddSeconds( -1 * dateTime.Second );
+                dateTime = dateTime.AddSeconds(-1 * dateTime.Second);
                 int hour = dateTime.Hour;
                 int min = dateTime.Minute;
 
-                dateTime = dateTime.AddMinutes( -1 * dateTime.Minute );
-                dateTime = dateTime.AddMinutes( minutes );
+                dateTime = dateTime.AddMinutes(-1 * dateTime.Minute);
+                dateTime = dateTime.AddMinutes(minutes);
                 if( min == 59 && dateTime.Minute == 0 )
-                    dateTime = dateTime.AddHours( 1 );
+                    dateTime = dateTime.AddHours(1);
                 else if( min == 0 && dateTime.Minute == 59 )
-                    dateTime = dateTime.AddHours( -1 );
+                    dateTime = dateTime.AddHours(-1);
 
             }
 
             Time = dateTime;
-
-            //time = dateTime;
-            //TimeChanged?.Invoke( time );
-
-            ////repaint
-            //SpecialPaint( dateTime );
-            //labelDigitalReadout.Text = dateTime.ToString( "HH:mm" );
             //
         }
 
-        private void SpecialPaint( DateTime dateTime )
+        private void SpecialPaint(DateTime dateTime)
         {
             Graphics graphics = this.CreateGraphics();
 
             //graphics.Clear( this.BackColor );
-            RectangleF circleRect = new RectangleF( fCenterX - fSecLength, fCenterY - fSecLength, fSecLength * 2, fSecLength * 2 );
+            RectangleF circleRect = new RectangleF(fCenterX - fSecLength, fCenterY - fSecLength, fSecLength * 2, fSecLength * 2);
             var path = new GraphicsPath();
-            path.AddArc( circleRect, 0, 360 );
+            path.AddArc(circleRect, 0, 360);
             path.CloseFigure();
 
             graphics.SmoothingMode = SmoothingMode.HighSpeed;
 
-            graphics.FillPath( new SolidBrush( BackColor ), path );
+            graphics.FillPath(new SolidBrush(BackColor), path);
 
             float fRadHr = ( dateTime.Hour % 12 + dateTime.Minute / 60F ) * 30 * PI / 180;
             float fRadMin = ( dateTime.Minute ) * 6 * PI / 180;
             float fRadSec = ( dateTime.Second ) * 6 * PI / 180;
-            PointF[] currentHourPoints = DrawPolygon( this.fHourThickness, this.fHourLength, hrColor, fRadHr, graphics );
-            PointF[] currentMinutePoints = DrawPolygon( this.fMinThickness, this.fMinLength, minColor, fRadMin, graphics );
+            PointF[] currentHourPoints = DrawPolygon(this.fHourThickness, this.fHourLength, hrColor, fRadHr, graphics);
+            PointF[] currentMinutePoints = DrawPolygon(this.fMinThickness, this.fMinLength, minColor, fRadMin, graphics);
 
             //DrawLine( this.fSecThickness, this.fSecLength, secColor, fRadSec, graphics );
 
-            currentHourPolygonF = new PolygonF( currentHourPoints );
-            currentMinutePolygonF = new PolygonF( currentMinutePoints );
+            currentHourPolygonF = new PolygonF(currentHourPoints);
+            currentMinutePolygonF = new PolygonF(currentMinutePoints);
 
             /*
             for( int i = 0; i < 60; i++ )
@@ -567,23 +563,23 @@ namespace DraggableHandsAnalogClock
 
         }
 
-        private void AnalogClock_KeyPress( object sender, System.Windows.Forms.KeyPressEventArgs e )
+        private void AnalogClock_KeyPress(object sender, System.Windows.Forms.KeyPressEventArgs e)
         {
             //if( e.k == Keys.Left ) 
             //{ }
         }
 
-        private void AnalogClock_KeyUp( object sender, KeyEventArgs e )
+        private void AnalogClock_KeyUp(object sender, KeyEventArgs e)
         {
             if( e.KeyCode == Keys.Left )
             {
-                dateTime = dateTime.AddMinutes( -1 );
+                dateTime = dateTime.AddMinutes(-1);
                 Time = dateTime;
                 //SpecialPaint( dateTime );
             }
             else if( e.KeyCode == Keys.Right )
             {
-                dateTime = dateTime.AddMinutes( 1 );
+                dateTime = dateTime.AddMinutes(1);
                 Time = dateTime;
                 //SpecialPaint( dateTime );
             }

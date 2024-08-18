@@ -5,13 +5,13 @@ using System.Reflection;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 //
-[assembly: AssemblyTitle( "DraggableHands Analog Clock Control" )]
-[assembly: AssemblyConfiguration( "" )]
-[assembly: AssemblyCompany( "Green Flash Software" )]
-[assembly: AssemblyProduct( "DraggableHands Analog Clock Control" )]
-[assembly: AssemblyCopyright( "Copyright ©2024" )]
-[assembly: AssemblyTrademark( "" )]
-[assembly: AssemblyCulture( "" )]
+[assembly: AssemblyTitle("DraggableHands Analog Clock Control")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("Green Flash Software")]
+[assembly: AssemblyProduct("DraggableHands Analog Clock Control")]
+[assembly: AssemblyCopyright("Copyright ©2024")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
 
 //
 // Version information for an assembly consists of the following four values:
@@ -25,8 +25,8 @@ using System.Reflection;
 // by using the '*' as shown below:
 
 //[assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion( "2.1.0.1" )]
-[assembly: AssemblyFileVersion( "2.1.0.1" )]
+[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyFileVersion("2.2.0.0")]
 
 //
 // In order to sign your assembly you must specify a key to use. Refer to the 
@@ -53,6 +53,6 @@ using System.Reflection;
 //   (*) Delay Signing is an advanced option - see the Microsoft .NET Framework
 //       documentation for more information on this.
 //
-[assembly: AssemblyDelaySign( false )]
-[assembly: AssemblyKeyFile( "" )]
-[assembly: AssemblyKeyName( "" )]
+[assembly: AssemblyDelaySign(false)]
+[assembly: AssemblyKeyFile("")]
+[assembly: AssemblyKeyName("")]
