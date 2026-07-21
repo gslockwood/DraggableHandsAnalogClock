@@ -32,17 +32,32 @@ namespace DraggableHandsAnalogClock
             //analogClock.Time = DateTime.Now.Date.AddHours( 23 ).AddMinutes( 55 );
         }
 
+        private void ButtonSnap_Click(object sender, EventArgs e)
+        {
+            this.Time = RoundToNearest15Minutes(this.Time);
+        }
+
+        private static DateTime RoundToNearest15Minutes(DateTime dt)
+        {
+            int minutes = (int)Math.Round(dt.Minute / 15.0) * 15;
+            DateTime result = dt.Date.AddHours(dt.Hour).AddMinutes(minutes);
+            return result.AddTicks(-( result.Ticks % TimeSpan.TicksPerSecond )); // strip sub-second remainder if any
+        }
+
 
         private void InitializeComponent()
         {
             this.analogClock = new DraggableHandsAnalogClock.AnalogClock();
+            this.buttonSnap = new System.Windows.Forms.Button();
             this.panelMain.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelMain
             // 
+            this.panelMain.Controls.Add(this.buttonSnap);
             this.panelMain.Controls.Add(this.analogClock);
             this.panelMain.Controls.SetChildIndex(this.analogClock, 0);
+            this.panelMain.Controls.SetChildIndex(this.buttonSnap, 0);
             // 
             // analogClock
             // 
@@ -61,6 +76,16 @@ namespace DraggableHandsAnalogClock
             this.analogClock.UseSecondHand = false;
             this.analogClock.UseTimer = true;
             // 
+            // buttonSnap
+            // 
+            this.buttonSnap.Location = new System.Drawing.Point(461, 252);
+            this.buttonSnap.Name = "buttonSnap";
+            this.buttonSnap.Size = new System.Drawing.Size(64, 23);
+            this.buttonSnap.TabIndex = 3;
+            this.buttonSnap.Text = "Snap";
+            this.buttonSnap.UseVisualStyleBackColor = true;
+            this.buttonSnap.Click += new System.EventHandler(this.ButtonSnap_Click);
+            // 
             // AnalogClockForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -70,6 +95,8 @@ namespace DraggableHandsAnalogClock
             this.ResumeLayout(false);
 
         }
+
+        private System.Windows.Forms.Button buttonSnap;
 
     }
 }

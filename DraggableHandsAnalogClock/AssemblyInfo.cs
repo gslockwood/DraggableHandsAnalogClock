@@ -9,7 +9,7 @@ using System.Reflection;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Green Flash Software")]
 [assembly: AssemblyProduct("DraggableHands Analog Clock Control")]
-[assembly: AssemblyCopyright("Copyright ©2024")]
+[assembly: AssemblyCopyright("Copyright ï¿½2024")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -25,8 +25,8 @@ using System.Reflection;
 // by using the '*' as shown below:
 
 //[assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("2.2.0.0")]
-[assembly: AssemblyFileVersion("2.2.0.0")]
+[assembly: AssemblyVersion("2.2.1.0")]
+[assembly: AssemblyFileVersion("2.2.1.0")]
 
 //
 // In order to sign your assembly you must specify a key to use. Refer to the 
